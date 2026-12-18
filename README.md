@@ -4,6 +4,32 @@ An ASP.NET Web Forms (.NET Framework 4.8.1) web application for browsing and boo
 
 ---
 
+## Screenshots
+
+### User Portal
+| Home | Boats Listing |
+|---|---|
+| ![Home Page](Website_ScreenShort_Overview/Home_page.png) | ![Boats Listing](Website_ScreenShort_Overview/BoatsListing_page.png) |
+
+| WaterSports | User Dashboard |
+|---|---|
+| ![WaterSports Page](Website_ScreenShort_Overview/WaterSports_page.png) | ![User Dashboard](Website_ScreenShort_Overview/UserDashboard_page.png) |
+
+| Login | Register |
+|---|---|
+| ![User Login](Website_ScreenShort_Overview/UserLogin_page.png) | ![User Register](Website_ScreenShort_Overview/UserRegister_page.png) |
+
+### Admin Panel
+| Admin Dashboard | Manage Boats |
+|---|---|
+| ![Admin Dashboard](Website_ScreenShort_Overview/Admin_Side_Images/AdminDashboard_page.png) | ![Manage Boats](Website_ScreenShort_Overview/Admin_Side_Images/AdminCRUDBoats_page.png) |
+
+| Booking Requests | Categories |
+|---|---|
+| ![Booking Requests](Website_ScreenShort_Overview/Admin_Side_Images/AdminBookingRequest_page.png) | ![Categories](Website_ScreenShort_Overview/Admin_Side_Images/AdminCategory_page.png) |
+
+---
+
 ## Features
 
 ### User Portal (`BoatRental/BoatRental/User/`)
@@ -82,29 +108,3 @@ An ASP.NET Web Forms (.NET Framework 4.8.1) web application for browsing and boo
    ```
 4. **Open and run:**
    Open `BoatRental/BoatRental.sln` in Visual Studio, restore NuGet packages (`Microsoft.CodeDom.Providers.DotNetCompilerPlatform`), build the solution, and run with IIS Express (`User/Default.aspx` for the user site, `Admin/LoginAdmin.aspx` for the admin panel).
-
----
-
-## Screenshots
-
-### User Portal
-| Home | Boats Listing |
-|---|---|
-| ![Home Page](Website_ScreenShort_Overview/Home_page.png) | ![Boats Listing](Website_ScreenShort_Overview/BoatsListing_page.png) |
-
-| WaterSports | User Dashboard |
-|---|---|
-| ![WaterSports Page](Website_ScreenShort_Overview/WaterSports_page.png) | ![User Dashboard](Website_ScreenShort_Overview/UserDashboard_page.png) |
-
-| Login | Register |
-|---|---|
-| ![User Login](Website_ScreenShort_Overview/UserLogin_page.png) | ![User Register](Website_ScreenShort_Overview/UserRegister_page.png) |
-
-### Admin Panel
-| Admin Dashboard | Manage Boats |
-|---|---|
-| ![Admin Dashboard](Website_ScreenShort_Overview/Admin_Side_Images/AdminDashboard_page.png) | ![Manage Boats](Website_ScreenShort_Overview/Admin_Side_Images/AdminCRUDBoats_page.png) |
-
-| Booking Requests | Categories |
-|---|---|
-| ![Booking Requests](Website_ScreenShort_Overview/Admin_Side_Images/AdminBookingRequest_page.png) | ![Categories](Website_ScreenShort_Overview/Admin_Side_Images/AdminCategory_page.png) |
