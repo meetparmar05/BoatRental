@@ -1,0 +1,274 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="User.master.cs" Inherits="BoatRental.User.User" %>
+
+<!DOCTYPE html>
+
+<html>
+<head runat="server">
+
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+    <title>Boat Setter</title>
+    <link rel="shortcut icon" href="img/favicon.png" />
+    <link href="https://fonts.cdnfonts.com/css/euclid-circular-a" rel="stylesheet">
+    <link rel="stylesheet" href="css/plugins.css" />
+    <link rel="stylesheet" href="css/style.css" />
+
+    <asp:ContentPlaceHolder ID="head" runat="server">
+    </asp:ContentPlaceHolder>
+    <style>
+        /* Login Link Styles */
+        .loginCustom-link
+        {
+            background-color: #1e90ff;
+            border-radius: 20px;
+            padding-left: 20px;
+            padding-right: 20px;
+            color: white;
+            font-weight: 700;
+            text-decoration: none;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+            .loginCustom-link:hover
+            {
+                background-color: white;
+                color: #1e90ff;
+                text-decoration: none;
+            }
+
+        /* Username Dropdown Styles */
+        .userCustom-link
+        {
+            background-color: #1e90ff;
+            border-radius: 20px;
+            color: white;
+            text-decoration: none;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+            .userCustom-link:hover
+            {
+                background-color: white;
+                color: #1e90ff;
+                text-decoration: none;
+                border-radius: 20px 20px 5px 5px;
+            }
+
+                /* Show the dropdown menu on hover */
+                .userCustom-link:hover + .dropdown-menu
+                {
+                    display: block; /* Ensure the dropdown is visible when hovering the link */
+                }
+
+        .dropdown-menu
+        {
+            display:none;
+            position: absolute; /* Ensure it's positioned below the link */
+            z-index: 1000; /* Ensure it's above other content */
+        }
+            .userCustom-link i
+            {
+                margin-left: 5px; /* Space between username and icon */
+                color: inherit; /* Inherit color from the parent link */
+            }
+
+            .userCustom-link:hover i
+            {
+                color: #1e90ff; /* Change icon color to #1e90ff on hover */
+            }
+
+            .userCustom-link .ti-angle-down
+            {
+                color: inherit; /* Inherit color from the parent link */
+            }
+    </style>
+</head>
+<body>
+    <form id="form1" runat="server">
+
+        <!-- Preloader -->
+        <div class="preloader-bg"></div>
+        <div id="preloader">
+            <div id="preloader-status">
+                <div class="preloader-position loader"><span></span></div>
+            </div>
+        </div>
+        <!-- Progress scroll totop -->
+        <div class="progress-wrap cursor-pointer">
+            <svg class="progress-circle svg-content" width="100%" height="100%" viewBox="-1 -1 102 102">
+                <path d="M50,1 a49,49 0 0,1 0,98 a49,49 0 0,1 0,-98" />
+            </svg>
+        </div>
+        <!-- Navbar -->
+        <nav class="navbar navbar-expand-lg">
+            <div class="container">
+                <!-- Logo -->
+                <div class="logo-wrapper">
+                    <a href="Default.aspx">
+                        <img src="img/white.png" class="logo-img" alt="">
+                    </a>
+                    <%--<a class="logo" href="Default.aspx"> 
+                        <h1 style="color:white;">Boat Setter</h1>
+                    </a>--%>
+                </div>
+                <!-- Button -->
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"><i class="ti-menu"></i></span></button>
+                <!-- Menu -->
+                <div class="collapse navbar-collapse" id="navbar">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item"><a class="nav-link" href="Default.aspx">Home</a></li>
+                        <li class="nav-item"><a class="nav-link" href="About.aspx">About</a></li>
+                        <li class="nav-item"><a class="nav-link" href="Boats.aspx">Rent Boat</a></li>
+                        <li class="nav-item"><a class="nav-link" href="Watersports.aspx">Watersports</a></li>
+                        <li class="nav-item"><a class="nav-link" href="Contact.aspx">Contact Us </a></li>
+                       
+
+                        <!-- Dynamic User Dropdown -->
+                        <li class="nav-item dropdown">
+                            <asp:PlaceHolder ID="LoggedOutPlaceHolder" runat="server">
+                                <a class="nav-link loginCustom-link" href="Login.aspx" style="padding-left: 20px; padding-right: 20px;">Login</a>
+                            </asp:PlaceHolder>
+
+                            <asp:PlaceHolder ID="LoggedInPlaceHolder" runat="server">
+                                <a class="nav-link dropdown-toggle userCustom-link" role="button" data-bs-toggle="dropdown" aria-expanded="false" style="padding-left: 20px; padding-right: 20px;">@<asp:Label ID="lblUserName" runat="server" Text="" Font-Bold="true" Font-Size="Large"></asp:Label>
+                                    <i class="ti-angle-down" style="font-weight: bold; font-size: 12px;"></i>
+                                </a>
+                                <ul class="dropdown-menu" style="border-radius: 5px 5px 20px 20px; width: auto;">
+                                    <li><a class="dropdown-item" href="Dashboard.aspx">Dashboard</a></li>
+                                    <li>
+                                        <asp:LinkButton ID="lnkLogout" runat="server" OnClick="lnkLogout_Click" CssClass="dropdown-item" CausesValidation="false">Logout</asp:LinkButton></li>
+                                </ul>
+                            </asp:PlaceHolder>
+                        </li>
+
+
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+        <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server">
+        </asp:ContentPlaceHolder>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="container">
+                <!-- first footer -->
+                <div class="first-footer">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="links dark footer-contact-links">
+                                <div class="footer-contact-links-wrapper">
+                                    <div class="footer-contact-link-wrapper">
+                                        <div class="image-wrapper footer-contact-link-icon">
+                                            <div class="icon-footer"><i class="fa-light fa-phone"></i></div>
+                                        </div>
+                                        <div class="footer-contact-link-content">
+                                            <h6>Call us</h6>
+                                            <p>+01 123 456 007</p>
+                                        </div>
+                                    </div>
+                                    <div class="footer-contact-links-divider"></div>
+                                    <div class="footer-contact-link-wrapper">
+                                        <div class="image-wrapper footer-contact-link-icon">
+                                            <div class="icon-footer"><i class="fa-light fa-envelope"></i></div>
+                                        </div>
+                                        <div class="footer-contact-link-content">
+                                            <h6>Write to us</h6>
+                                            <p>info@BoatRental.com</p>
+                                        </div>
+                                    </div>
+                                    <div class="footer-contact-links-divider"></div>
+                                    <div class="footer-contact-link-wrapper">
+                                        <div class="image-wrapper footer-contact-link-icon">
+                                            <div class="icon-footer"><i class="fa-light fa-location-dot"></i></div>
+                                        </div>
+                                        <div class="footer-contact-link-content">
+                                            <h6>Address</h6>
+                                            <p>24 King St, SC 29401 USA</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- second footer -->
+                <div class="second-footer">
+                    <div class="row">
+                        <!-- about & social icons -->
+                        <div class="col-md-4 widget-area">
+                            <div class="widget clearfix">
+                                <div class="footer-logo">
+                                    <img class="img-fluid" src="img/white.png" alt="Logo">
+                                </div>
+                                <div class="widget-text">
+                                    <p>Experience unmatched elegance and adventure with our fleet, where every detail is designed for your comfort and enjoyment on the water.</p>
+                                    <div class="social-icons">
+                                        <ul class="list-inline">
+                                            <li><a href="https://x.com/boatint"><i class="fa-brands fa-twitter"></i></a></li>
+                                            <li><a href="https://www.instagram.com/boatinternational/"><i class="fa-brands fa-instagram"></i></a></li>
+                                            <li><a href="https://www.youtube.com/@boatinternational"><i class="fa-brands fa-youtube"></i></a></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- quick links -->
+                        <div class="col-md-3 offset-md-1 widget-area">
+                            <div class="widget clearfix usful-links">
+                                <h3 class="widget-title">Quick Links</h3>
+                                <ul>
+                                    <li><a href="About.aspx">About</a></li>
+                                    <li><a href="Boats.aspx">Rent a Boat</a></li>
+                                    <li><a href="Watersports.aspx">Watersports</a></li>
+                                    <li><a href="Contact.aspx">Contact Us</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                        <!-- subscribe -->
+                        <div class="col-md-4 widget-area">
+                            <div class="widget clearfix">
+                                <h3 class="widget-title">Your Water Adventure Awaits</h3>
+                                <p>Explore the beauty of the water with our premium boats and exhilarating watersports.<br />Every day is an adventure on the water.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- bottom footer -->
+                <div class="bottom-footer-text">
+                    <div class="row copyright">
+                        <div class="col-md-12">
+                            <p class="mb-0">©2024 <a href="Default.aspx">BoatRental</a>. All rights reserved.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </footer>
+
+    </form>
+
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="js/jquery-3.6.3.min.js"></script>
+    <script src="js/jquery-migrate-3.0.0.min.js"></script>
+    <script src="js/modernizr-2.6.2.min.js"></script>
+    <script src="js/imagesloaded.pkgd.min.js"></script>
+    <script src="js/jquery.isotope.v3.0.2.js"></script>
+    <script src="js/popper.min.js"></script>
+    <script src="js/bootstrap.min.js"></script>
+    <script src="js/scrollIt.min.js"></script>
+    <script src="js/jquery.waypoints.min.js"></script>
+    <script src="js/owl.carousel.min.js"></script>
+    <script src="js/jquery.stellar.min.js"></script>
+    <script src="js/jquery.magnific-popup.js"></script>
+    <script src="js/YouTubePopUp.js"></script>
+    <script src="js/select2.js"></script>
+    <script src="js/datepicker.js"></script>
+    <script src="js/jquery.counterup.min.js"></script>
+    <script src="js/smooth-scroll.min.js"></script>
+    <script src="js/custom.js"></script>
+
+</body>
+</html>
